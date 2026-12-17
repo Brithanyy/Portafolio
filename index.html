@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brisa Ortiz portfolio</title>
+<meta name="claude:search" content="Página personal oscura de una desarrolladora full stack, con efecto vidrio, degradados cian y rosa, fondo de estrellas y animaciones al desplazarse. Muestra servicios, proyectos filtrables con tarjetas 3D, forma de trabajo, estudios y un cuestionario de tres preguntas que arma un mensaje de WhatsApp. También: portfolio de desarrollador, landing page personal, CV web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--bg2:#0e1629;--ink:#eef2fb;--soft:#9aa7c2;--glass:#ffffff0d;--gl:#ffffff1a;--c1:#22d3ee;--c2:#f472b6;--c3:#a78bfa;--grad:linear-gradient(110deg,#22d3ee,#818cf8 50%,#f472b6)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:14px}
+a{color:inherit}
+.band{position:relative;padding-block:clamp(64px,9vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--c1);margin-bottom:12px}
+.kick svg{width:16px;height:16px}
+.lead{color:var(--soft);max-width:60ch;margin:0 0 40px;font-size:18px}
+.glass{background:var(--glass);border:1px solid var(--gl);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;border:1px solid #ffffff33;background:#ffffff08;color:var(--ink);font:700 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#ffffff14}
+.btn.pr{background:var(--grad);border:0;box-shadow:0 12px 30px -12px #818cf8}
+.btn.pr:hover{box-shadow:0 18px 40px -12px #f472b6}
+.btn svg{width:19px;height:19px}
+:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.blob{position:fixed;z-index:-2;border-radius:50%;pointer-events:none;opacity:.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="blob" style="width:60vw;height:60vw;left:-20vw;top:-20vw;background:radial-gradient(closest-side,#1e40af88,transparent)"></div>
+<div class="blob" style="width:50vw;height:50vw;right:-15vw;top:5vh;background:radial-gradient(closest-side,#9d174d77,transparent)"></div>
+<div class="blob" style="width:55vw;height:55vw;left:30vw;bottom:-30vw;background:radial-gradient(closest-side,#0e749077,transparent)"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<style>
+nav{position:sticky;top:0;z-index:20;padding:14px max(5vw,16px);transition:background .3s,box-shadow .3s}
+nav.sc{background:#0a1020cc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 #ffffff14}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo i{width:42px;height:42px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font:800 17px "Plus Jakarta Sans";font-style:normal}
+.logo b{display:block;font-size:18px;line-height:1.1}.logo small{color:var(--soft);font-size:13px}
+.links{display:flex;gap:4px}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:10px;color:#c9d3e8;transition:color .2s,background .2s}
+.links a:hover{color:#fff;background:#ffffff0f}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:900px){.links{display:none}}
+</style>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top"><i>BO</i><span><b>Brisa Ortiz</b><small>Desarrolladora full stack</small></span></a>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#proceso">Cómo trabajo</a><a href="#estudios">Estudios</a><a href="#armemos">Tu proyecto</a></div>
+  <a class="btn pr js-wa" href="#contacto">Hablemos <i data-lucide="arrow-right"></i></a>
+</div></nav>
+
+<style>
+.hero{padding-top:clamp(36px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:26px}
+.pill i{width:10px;height:10px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 #34d39988;animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px #34d39900}100%{box-shadow:0 0 0 0 #34d39900}}
+.hi{font-size:clamp(22px,2.4vw,28px);color:var(--soft);font-weight:500;margin:0 0 6px}
+.hero h1{font-size:clamp(52px,7.4vw,92px);margin-bottom:18px}
+.role{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:0 0 20px;min-height:1.4em}
+.role .gt{filter:none}
+.typed-cursor{color:var(--c2);font-weight:400}
+.hero p.txt{color:var(--soft);max-width:50ch;margin:0 0 26px;font-size:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;list-style:none;padding:0}
+.tags li{font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;color:#06101f}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.soc{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:14px}
+.soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:transform .25s,border-color .25s}
+.soc a:hover{transform:translateY(-3px);border-color:var(--c1)}
+.soc svg{width:19px;height:19px}
+.stage{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;margin:0 auto}
+.ring{position:absolute;inset:14%;border-radius:50%;padding:6px;background:conic-gradient(from 0deg,#22d3ee,#818cf8,#f472b6,#22d3ee);animation:spin 10s linear infinite;box-shadow:0 0 80px -10px #818cf8aa}
+@keyframes spin{to{transform:rotate(360deg)}}
+.face{position:absolute;inset:calc(14% + 6px);border-radius:50%;background:radial-gradient(circle at 30% 25%,#1b2847,#0b1222 70%);display:grid;place-items:center;overflow:hidden;text-align:center}
+.face img{width:100%;height:100%;object-fit:cover}
+.face .mono{font-size:clamp(70px,11vw,130px);font-weight:800;line-height:1}
+.face small{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+.code{position:absolute;right:-2%;top:0;width:min(330px,64%);padding:16px 18px;font:13.5px/1.75 "JetBrains Mono",monospace;box-shadow:0 30px 60px -30px #000}
+.code .dots{display:flex;gap:7px;margin-bottom:10px}.code .dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.code .dots i:nth-child(2){background:#febc2e}.code .dots i:nth-child(3){background:#28c840}
+.code div.l{white-space:nowrap;overflow:hidden}
+.k{color:#c084fc}.v{color:#67e8f9}.s{color:#86efac}.p{color:#fda4af}.n{color:#fcd34d}
+.fl{position:absolute;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;box-shadow:0 14px 30px -12px #000}
+.fl svg{width:24px;height:24px}
+.stat{position:absolute;padding:16px 20px;text-align:center;box-shadow:0 20px 40px -24px #000}
+.stat b{display:block;font-size:34px;line-height:1}
+.stat span{font-size:13px;color:var(--soft)}
+@media(max-width:520px){.code{font-size:11.5px;right:-4%}.stat{padding:10px 14px}.stat b{font-size:26px}}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="pill glass h-in"><i></i>Disponible para proyectos</span>
+      <p class="hi h-in">Hola, soy</p>
+      <h1 class="h-in">Brisa<br>Ortiz</h1>
+      <p class="role h-in">Hago <span class="gt" id="typed">sistemas de gestión</span></p>
+      <p class="txt h-in">Desarrolladora full stack y Técnica Universitaria en Programación por la UTN. Creo webs, aplicaciones y sistemas a medida, de punta a punta. En temporada también estoy detrás de la barra, así que conozco el día a día de un comercio desde adentro.</p>
+      <ul class="tags h-in" id="tags"></ul>
+      <div class="cta h-in"><a class="btn pr" href="#proyectos">Ver mis proyectos <i data-lucide="arrow-right"></i></a><a class="btn js-wa" href="#contacto">Hablemos <i data-lucide="message-circle"></i></a></div>
+      <div class="soc h-in">Encontrame en: <a class="glass" href="https://github.com/Brithanyy" target="_blank" rel="noopener" aria-label="GitHub"><i data-lucide="github"></i></a><a class="glass js-wa" href="#contacto" aria-label="WhatsApp"><i data-lucide="phone"></i></a></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="ring"></div>
+      <div class="face" id="face"><div><div class="mono gt">BO</div><small>Mar del Plata</small></div></div>
+      <div class="code glass" id="code"><div class="dots"><i></i><i></i><i></i></div>
+        <div class="l"><span class="k">const</span> <span class="v">brisa</span> = {</div>
+        <div class="l">&nbsp;&nbsp;<span class="p">rol</span>: <span class="s">"Full Stack Dev"</span>,</div>
+        <div class="l">&nbsp;&nbsp;<span class="p">stack</span>: [<span class="s">"Angular"</span>, <span class="s">"NestJS"</span>],</div>
+        <div class="l">&nbsp;&nbsp;<span class="p">base</span>: <span class="s">"PostgreSQL"</span>,</div>
+        <div class="l">&nbsp;&nbsp;<span class="p">disponible</span>: <span class="n">true</span></div>
+        <div class="l">};</div>
+      </div>
+      <div class="fl fly" style="left:6%;top:38%;background:#10b981"><i data-lucide="database"></i></div>
+      <div class="fl fly" style="right:8%;top:58%;background:#8b5cf6"><i data-lucide="zap"></i></div>
+      <div class="fl fly" style="left:30%;bottom:6%;background:#0ea5e9"><i data-lucide="code-xml"></i></div>
+      <div class="stat glass fly" style="left:0;bottom:10%"><b class="gt" data-n="50" data-s="+">0</b><span>Repositorios</span></div>
+      <div class="stat glass fly" style="right:0;bottom:22%"><b class="gt" data-n="3">0</b><span>Sistemas para<br>comercios</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.marq{overflow:hidden;padding:22px 0;border-block:1px solid #ffffff12;background:#ffffff05;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq .tr{display:flex;width:max-content;animation:mq 34s linear infinite}
+.marq:hover .tr{animation-play-state:paused}
+.marq span{display:flex;align-items:center;gap:12px;padding:0 30px;font-weight:700;font-size:19px;color:#c9d3e8;white-space:nowrap}
+.marq span i{width:9px;height:9px;border-radius:50%;background:var(--grad)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-label="Tecnologías"><div class="tr" id="marq"></div></div>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.sv{padding:30px 26px;transition:border-color .3s,transform .3s}
+.sv:hover{border-color:#ffffff40}
+.sv .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px}
+.sv .ic svg{width:26px;height:26px}
+.sv h3{font-size:22px;margin-bottom:10px}
+.sv p{margin:0;color:var(--soft)}
+</style>
+<section class="band" id="servicios">
+  <div class="wrap">
+    <span class="kick rv"><i data-lucide="sparkles"></i>Servicios</span>
+    <h2 class="rv">Lo que puedo hacer <span class="gt">por tu negocio</span></h2>
+    <p class="lead rv">Desde una carta digital para tu local hasta el sistema completo con el que cobrás y cerrás la caja.</p>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.filters button{min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--gl);background:var(--glass);color:#c9d3e8;font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:all .25s}
+.filters button:hover{border-color:#ffffff40;color:#fff}
+.filters button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px}
+.proj{padding:28px;display:flex;flex-direction:column;gap:12px;transform-style:preserve-3d;transition:border-color .3s}
+.proj:hover{border-color:#ffffff40}
+.proj h3{font-size:25px}
+.kind{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--c1)}
+.kind svg{width:15px;height:15px}
+.proj p{margin:0;color:var(--soft)}
+.tech{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 0}
+.tech li{font-size:13px;font-weight:600;padding:4px 11px;border-radius:8px;background:#ffffff0f;border:1px solid #ffffff14}
+.foot{margin-top:auto;padding-top:12px}
+.foot a{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:#fff}
+.foot a svg{width:17px;height:17px;transition:transform .25s}
+.foot a:hover svg{transform:translateX(4px)}
+.priv{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.priv svg{width:16px;height:16px;color:var(--c2)}
+.proj.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);padding:clamp(26px,4vw,44px);background:linear-gradient(135deg,#22d3ee14,#f472b614);}
+.feat{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.feat li{display:flex;gap:10px;color:#d4dcee}
+.feat li svg{flex:none;width:19px;height:19px;color:#34d399;margin-top:3px}
+@media(max-width:880px){.proj.big{grid-template-columns:minmax(0,1fr)}}
+.mock{align-self:center;background:#070c18;border:1px solid #ffffff1a;border-radius:18px;padding:14px;font-size:14px;color:#d4dcee;box-shadow:0 40px 70px -30px #000;transform:translateZ(30px)}
+.mock .dots{display:flex;gap:7px;margin-bottom:12px}.mock .dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.mock .dots i:nth-child(2){background:#febc2e}.mock .dots i:nth-child(3){background:#28c840}
+.mg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.mc{background:#0f1830;border-radius:12px;padding:12px;display:grid;gap:8px;align-content:start;overflow:hidden}
+.mc h4{margin:0 0 2px;font-size:12px;color:var(--soft);font-weight:600}
+.ord{display:flex;justify-content:space-between;gap:8px;background:#162244;border-radius:8px;padding:8px 10px}
+.ord.new{animation:no 5s ease-in-out infinite}
+@keyframes no{0%,10%{transform:translateX(110%);opacity:0}20%,88%{transform:none;opacity:1;background:#173a3f}}
+.ord em{font-style:normal;color:var(--c1);font-weight:700;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:19px;padding-top:6px;border-top:1px dashed #ffffff2a}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pay span{background:#162244;border-radius:8px;padding:7px;text-align:center;font-size:13px}
+.pay span.on{animation:pk 5s infinite}
+@keyframes pk{0%,40%{background:#162244}50%,100%{background:#818cf8}}
+.tk{background:#f1f5f9;color:#111;border-radius:8px;padding:10px;font:12.5px/1.45 "JetBrains Mono",monospace;animation:pt 5s ease-in-out infinite;transform-origin:top}
+@keyframes pt{0%,55%{transform:scaleY(0)}70%,100%{transform:scaleY(1)}}
+.mock small{display:block;text-align:center;color:#6b7a99;margin-top:10px;font-size:13px}
+</style>
+<section class="band" id="proyectos">
+  <div class="wrap">
+    <span class="kick rv"><i data-lucide="folder-code"></i>Proyectos</span>
+    <h2 class="rv">Software que <span class="gt">se usa de verdad</span></h2>
+    <p class="lead rv">Sistemas y webs para comercios reales, y los proyectos con los que me formé en la facultad.</p>
+    <div class="filters rv" id="filters" role="group" aria-label="Filtrar proyectos"></div>
+    <div class="grid" id="list"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;position:relative}
+.st{padding:28px 26px;position:relative}
+.st .n{font-size:15px;font-weight:800;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--grad);margin-bottom:18px}
+.st h3{font-size:21px;margin-bottom:8px}
+.st p{margin:0;color:var(--soft)}
+.pline{height:3px;border-radius:3px;background:#ffffff14;margin-bottom:28px;overflow:hidden}
+.pline i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(.05)}
+</style>
+<section class="band" id="proceso">
+  <div class="wrap">
+    <span class="kick rv"><i data-lucide="route"></i>Cómo trabajo</span>
+    <h2 class="rv">De la idea a <span class="gt">tenerlo funcionando</span></h2>
+    <p class="lead rv">Me encargo de todo el camino, y en cada paso sabés en qué estamos.</p>
+    <div class="pline" id="pline" aria-hidden="true"><i></i></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<style>
+.edu .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:880px){.edu .wrap{grid-template-columns:minmax(0,1fr)}}
+.tl{display:grid;gap:18px;position:relative;padding-left:36px}
+.tl::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:2px;background:linear-gradient(#22d3ee,#f472b6,transparent)}
+.ed{position:relative;padding:26px 28px}
+.ed::before{content:"";position:absolute;left:-33px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 5px #0a1020,0 0 20px #818cf8}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;background:#34d39922;color:#6ee7b7;margin-bottom:12px}
+.badge.alt{background:#818cf822;color:#c4b5fd}
+.badge svg{width:14px;height:14px}
+.ed h3{font-size:24px;margin-bottom:6px}
+.ed p{margin:0;color:var(--soft)}
+.subj{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:16px 0 0}
+.subj li{font-size:13px;font-weight:600;padding:4px 11px;border-radius:8px;background:#ffffff0f;border:1px solid #ffffff14}
+</style>
+<section class="band edu" id="estudios">
+  <div class="wrap">
+    <div>
+      <span class="kick rv"><i data-lucide="graduation-cap"></i>Estudios</span>
+      <h2 class="rv">Formación <span class="gt">universitaria</span></h2>
+      <p class="lead rv">Todo lo que hice en la cursada está publicado en mi GitHub, materia por materia.</p>
+      <a class="btn rv" href="https://github.com/Brithanyy" target="_blank" rel="noopener"><i data-lucide="github"></i>Ver mi GitHub</a>
+    </div>
+    <div class="tl">
+      <div class="ed glass rv"><span class="badge"><i data-lucide="badge-check"></i>Graduada · título en trámite</span><h3>Técnica Universitaria en Programación</h3><p>Universidad Tecnológica Nacional, Facultad Regional Mar del Plata.</p><ul class="subj"><li>Programación en C</li><li>Java y objetos</li><li>Bases de datos</li><li>Desarrollo web</li><li>Git en equipo</li></ul></div>
+      <div class="ed glass rv"><span class="badge alt"><i data-lucide="shield"></i>Formación complementaria</span><h3>Seguridad informática</h3><p>TECLAB, Instituto Técnico Superior.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:start}
+@media(max-width:880px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.panel{padding:clamp(22px,3.4vw,38px);min-height:380px}
+.prog{display:flex;gap:6px;margin-bottom:24px}
+.prog i{flex:1;height:5px;border-radius:9px;background:#ffffff14;overflow:hidden}
+.prog i.on::before{content:"";display:block;height:100%;background:var(--grad)}
+.q{font-size:25px;font-weight:800;margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.opts button{min-height:72px;text-align:left;padding:14px 18px;border-radius:16px;border:1px solid var(--gl);background:#ffffff08;color:var(--ink);font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:all .25s}
+.opts button small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.opts button:hover{border-color:var(--c1);background:#22d3ee12;transform:translateY(-3px)}
+.res h3{font-size:30px;margin:6px 0 10px}
+.res p{color:var(--soft);margin:0 0 14px}
+.res a.in{color:var(--c1)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.link{background:none;border:0;color:var(--soft);font:600 15px "Plus Jakarta Sans",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+.wa{background:#1fa855!important;box-shadow:0 12px 30px -12px #1fa855!important}
+</style>
+<section class="band" id="armemos">
+  <div class="wrap quiz">
+    <div>
+      <span class="kick rv"><i data-lucide="wand-sparkles"></i>Tu proyecto</span>
+      <h2 class="rv">Contame <span class="gt">qué necesitás</span></h2>
+      <p class="lead rv">Tres preguntas, como en mi juego del trago ideal, y te propongo qué podemos armar. Al final me mandás tus respuestas por WhatsApp y lo charlamos.</p>
+    </div>
+    <div class="panel glass rv" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.cbox{padding:clamp(32px,6vw,72px);text-align:center;background:linear-gradient(135deg,#22d3ee1f,#818cf81f,#f472b61f);overflow:hidden;position:relative}
+.cbox h2{font-size:clamp(38px,5.6vw,66px)}
+.cbox p{color:#c9d3e8;max-width:52ch;margin:0 auto 30px;font-size:18px}
+.cbox .row{justify-content:center}
+.num{display:block;margin-top:22px;font:600 17px "JetBrains Mono",monospace;color:var(--soft)}
+footer{padding:28px max(5vw,16px) 40px;color:#6b7a99;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid #ffffff12;padding-top:24px}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:60px;height:60px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 14px 30px -10px #1fa855;transition:transform .3s,opacity .3s;opacity:0;transform:scale(.6);pointer-events:none}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+.fab svg{width:28px;height:28px;color:#fff}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #1fa855;animation:rg 2.4s infinite}
+@keyframes rg{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+</style>
+<section class="band" id="contacto">
+  <div class="wrap"><div class="cbox glass rv">
+    <h2>¿Arrancamos <span class="gt">tu proyecto</span>?</h2>
+    <p>Contame tu idea, tu comercio o tu problema, y te paso una propuesta con tiempos y presupuesto.</p>
+    <div class="row"><a class="btn pr wa js-wa" href="#contacto"><i data-lucide="message-circle"></i>Escribime por WhatsApp</a><a class="btn" href="https://github.com/Brithanyy" target="_blank" rel="noopener"><i data-lucide="github"></i>GitHub</a></div>
+    <span class="num">+54 9 223 594-2827</span>
+  </div></div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Brisa Ortiz · Desarrollo web y full stack</span><span>Mar del Plata, Argentina</span></div></footer>
+<a class="fab js-wa" id="fab" href="#contacto" aria-label="Escribime por WhatsApp"><i data-lucide="message-circle"></i></a>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script>
+{
+  // ===== Configuración =====
+  const WHATSAPP = '5492235942827';
+  const FOTO = ''; // Ej: 'foto.jpg' (subila al mismo repo). Vacío muestra tus iniciales.
+
+  const TAGS = [['Angular','#f87171'],['TypeScript','#60a5fa'],['NestJS','#f472b6'],['PostgreSQL','#7dd3fc'],['Prisma','#a5b4fc'],['Java','#fbbf24'],['C','#86efac']];
+  const STACK = ['Angular','TypeScript','NestJS','Node.js','Prisma','PostgreSQL','Java','C','raylib','JavaScript','HTML y CSS','Git y GitHub','Render'];
+  const ROLES = ['sistemas de gestión','webs para comercios','cartas digitales','apps a medida'];
+
+  const SVC = [
+    ['monitor-cog','#0ea5e9','Sistemas de gestión','Caja, pedidos, stock, roles para tu equipo y estadísticas de ventas.'],
+    ['store','#10b981','Webs para comercios','Rápidas en el celular, con tu marca y un botón directo a WhatsApp.'],
+    ['qr-code','#8b5cf6','Cartas digitales','Carta por QR con pedidos desde la mesa, la carpa o la barra.'],
+    ['layers','#ec4899','Apps a medida','Front, back y base de datos para tu idea, publicada y funcionando.']
+  ];
+
+  const PROJ = [
+    {id:'pos',cat:'fullstack',big:true,icon:'server',kind:'Full stack · sistema de gestión',name:'Punto de venta Mirador',
+     desc:'Sistema de caja y pedidos hecho para los paradores Mirador. Toma pedidos, cobra, imprime las comandas en cada estación y cierra la caja del día.',
+     feat:['Pedidos con descuentos, anulaciones con motivo y pagos divididos','Apertura, gastos y cierre de caja por sector','Roles de dueño, cajero y camarero con login seguro','Comandas impresas en cocina, barra y mostrador','Estadísticas de ventas','Multiempresa: un sistema para varios negocios'],
+     tech:['NestJS 11','Prisma','PostgreSQL','Angular 20','JWT']},
+    {id:'carta',cat:'web',icon:'smartphone',kind:'Web · pedidos por WhatsApp',name:'Carta interactiva Mirador Beach Club',
+     desc:'Carta digital para el balneario. El cliente arma su pedido desde la carpa, el camastro o la sombrilla, elige cómo paga y lo envía armado por WhatsApp.',tech:['Angular 20','TypeScript','Render']},
+    {id:'trago',cat:'web',icon:'martini',kind:'Web · experiencia interactiva',name:'Elegí tu trago ideal',
+     desc:'Un juego de cinco preguntas (alcohol, sabor, estilo, ingrediente y tamaño) que le recomienda a cada cliente el trago de la carta que más le va a gustar.',tech:['Angular 20','TypeScript','Render']},
+    {id:'pacman',cat:'facu',icon:'gamepad-2',kind:'Facultad · videojuego',name:'Pacman',
+     desc:'Mi versión del clásico, desarrollada 100% en C con gráficos hechos con la librería raylib.',tech:['C','raylib'],repo:'https://github.com/Brithanyy/Pacman-Project'},
+    {id:'wallet',cat:'facu',icon:'wallet',kind:'Facultad · trabajo en equipo',name:'ComprovaWallet',
+     desc:'Manejo de múltiples billeteras virtuales, desarrollado en equipo.',tech:['Java'],repo:'https://github.com/Nako1991/ComprovaWallet'},
+    {id:'escape',cat:'facu',icon:'door-open',kind:'Facultad · videojuego',name:'Escape Alive',
+     desc:'Juego desarrollado en C durante la cursada.',tech:['C'],repo:'https://github.com/Brithanyy/Escape-Alive---Project'},
+    {id:'inmo',cat:'facu',icon:'house',kind:'Facultad · web',name:'Inmo-Web',
+     desc:'Sitio web para una inmobiliaria.',tech:['HTML','CSS'],repo:'https://github.com/Brithanyy/Inmo-Web'}
+  ];
+  const CATS = [['all','Todos'],['fullstack','Full stack'],['web','Web'],['facu','Facultad']];
+
+  const STEPS = [
+    ['Charlamos','Me contás tu idea o tu problema y cómo trabaja tu negocio hoy.'],
+    ['Propuesta','Te paso qué vamos a hacer, en cuánto tiempo y cuánto cuesta.'],
+    ['Desarrollo','Diseño y programo, y te muestro avances para que opines en el camino.'],
+    ['Publicación','Lo dejo online y funcionando, y te enseño a usarlo.']
+  ];
+
+  const QS = [
+    {q:'¿Qué querés construir?',o:[['web','Una web para mi negocio','Presentación, carta, turnos'],['gestion','Un sistema de gestión','Caja, stock, pedidos, ventas'],['app','Una app a medida','Algo específico para mi idea'],['mejora','Mejorar algo que ya tengo','Arreglos o funciones nuevas']]},
+    {q:'¿De qué rubro es?',o:[['gastro','Gastronomía','Bar, resto, parador, café'],['comercio','Comercio','Local o tienda'],['servicios','Servicios','Profesionales, turnos, clases'],['otro','Otro','Contame vos']]},
+    {q:'¿Para cuándo lo necesitás?',o:[['ya','Para esta temporada','Lo antes posible'],['mes','En uno o dos meses','Con tiempo para planificar'],['sin','Sin apuro','Estoy averiguando']]}
+  ];
+  const REC = {
+    web:['Una web rápida y a tu medida','Una página que carga bien en el celular, con tu carta o tus servicios y un botón para pedir o reservar por WhatsApp.','carta'],
+    gestion:['Un sistema de gestión propio','Pedidos, caja, roles para tu equipo y reportes de ventas, pensado para cómo trabajás de verdad.','pos'],
+    app:['Una aplicación a medida','Front y back hechos para tu idea, desde el diseño hasta tenerla publicada y funcionando.','trago'],
+    mejora:['Mejoras sobre lo que ya tenés','Reviso tu sitio o sistema, te digo qué conviene cambiar y lo hago.','carta']
+  };
+
+  // ===== Utilidades =====
+  let state = {cat:'all', ans:[]};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const waLink = txt => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const icons = () => window.lucide?.createIcons();
+  const tilt = els => { if (window.VanillaTilt && !still && matchMedia('(hover:hover)').matches) VanillaTilt.init(els, {max:6, speed:600, glare:true, 'max-glare':.12, scale:1.01}); };
+
+  // ===== Render estático =====
+  $('tags').innerHTML = TAGS.map(([t,c]) => `<li style="background:${c}">${t}</li>`).join('');
+  const m = STACK.map(s => `<span><i></i>${esc(s)}</span>`).join(''); $('marq').innerHTML = m + m;
+  $('svc').innerHTML = SVC.map(([ic,c,t,d]) => `<div class="sv glass rv"><div class="ic" style="background:${c}22;color:${c}"><i data-lucide="${ic}"></i></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+  $('steps').innerHTML = STEPS.map(([t,d],i) => `<div class="st glass rv"><div class="n">0${i+1}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+  $('yr').textContent = new Date().getFullYear();
+  if (FOTO) $('face').innerHTML = `<img src="${FOTO}" alt="Brisa Ortiz">`;
+
+  const MOCK = `<div class="mock" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div>
+    <div class="mg"><div class="mc"><h4>Pedido · mesa 12</h4>
+      <div class="ord"><span>2 × Daiquiri frutilla</span><em>$ 18.000</em></div>
+      <div class="ord"><span>1 × Rabas</span><em>$ 14.500</em></div>
+      <div class="ord new"><span>1 × Fernet</span><em>$ 7.000</em></div>
+      <div class="tot"><span>Total</span><span>$ 39.500</span></div></div>
+    <div class="mc"><h4>Pago</h4><div class="pay"><span>Efectivo</span><span class="on">QR</span><span>Débito</span><span>Transf.</span></div>
+      <div class="tk">BARRA TRAGOS<br>2 Daiquiri frutilla<br>1 Fernet</div></div></div>
+    <small>Maqueta ilustrativa con datos de ejemplo</small></div>`;
+
+  function renderProjects(){
+    $('filters').innerHTML = CATS.map(([k,l]) => `<button type="button" id="f-${k}" data-c="${k}" aria-pressed="${state.cat===k}">${l}</button>`).join('');
+    const items = PROJ.filter(p => state.cat==='all' || p.cat===state.cat);
+    $('list').innerHTML = items.map(p => {
+      const foot = p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">Ver el código <i data-lucide="arrow-right"></i></a>` : `<span class="priv"><i data-lucide="lock"></i>Código privado · demo a pedido</span>`;
+      return `<article class="proj glass${p.big?' big':''}" id="p-${p.id}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="kind"><i data-lucide="${p.icon}"></i>${esc(p.kind)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+          ${p.feat ? `<ul class="feat">${p.feat.map(f => `<li><i data-lucide="circle-check"></i>${esc(f)}</li>`).join('')}</ul>` : ''}
+          <ul class="tech">${p.tech.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+          <div class="foot">${foot}</div>
+        </div>${p.big ? MOCK : ''}</article>`;
+    }).join('');
+    icons();
+    const cards = document.querySelectorAll('#list .proj');
+    tilt(document.querySelectorAll('#list .proj:not(.big)'));
+    if (window.gsap && !still) gsap.from(cards, {y:30, opacity:0, duration:.6, stagger:.07, ease:'power3.out', clearProps:'all'});
+  }
+
+  function renderQuiz(){
+    const n = state.ans.length;
+    const prog = `<div class="prog">${QS.map((_,i) => `<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
+    if (n < QS.length){
+      const s = QS[n];
+      $('quiz').innerHTML = prog + `<p class="q">${s.q}</p><div class="opts">${s.o.map(([v,l,d]) => `<button type="button" id="q${n}-${v}" data-v="${v}">${l}<small>${d}</small></button>`).join('')}</div>` + (n ? `<button type="button" class="link" id="q-back">Volver</button>` : '');
+    } else {
+      const [t,d,pid] = REC[state.ans[0]];
+      const labels = state.ans.map((a,i) => QS[i].o.find(o => o[0]===a)[1]);
+      const p = PROJ.find(x => x.id===pid);
+      const msg = `Hola Brisa! Vi tu página y quiero consultarte.\n- Quiero: ${labels[0]}\n- Rubro: ${labels[1]}\n- Para cuándo: ${labels[2]}`;
+      $('quiz').innerHTML = prog + `<div class="res"><span class="kind"><i data-lucide="sparkles"></i>Mi propuesta para vos</span><h3>${t}</h3><p>${d}</p><p>Algo parecido que ya hice: <a class="in" href="#p-${p.id}">${esc(p.name)}</a>.</p>
+        <div class="row"><a class="btn pr wa" id="q-wa" href="${waLink(msg)}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Enviar mis respuestas</a><button type="button" class="link" id="q-reset">Empezar de nuevo</button></div></div>`;
+    }
+    icons();
+    if (window.gsap && !still) gsap.from('#quiz .opts button, #quiz .res > *', {y:16, opacity:0, duration:.4, stagger:.05, ease:'power2.out', clearProps:'all'});
+  }
+
+  $('filters').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; state.cat = b.dataset.c; renderProjects(); save(); });
+  $('quiz').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    if (b.id==='q-back') state.ans.pop();
+    else if (b.id==='q-reset') state.ans = [];
+    else if (b.dataset.v) state.ans.push(b.dataset.v);
+    renderQuiz(); save();
+  });
+
+  const general = waLink('Hola Brisa! Vi tu página y quiero consultarte por un proyecto.');
+  document.querySelectorAll('.js-wa').forEach(a => { a.href = general; a.target = '_blank'; a.rel = 'noopener'; });
+
+  // ===== Estado =====
+  function save(){ window.claude?.hot?.snapshot?.(() => state); }
+  function start(d){ if(d && Array.isArray(d.ans)) state = {cat:d.cat||'all', ans:d.ans}; renderProjects(); renderQuiz(); }
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+  icons();
+  tilt(document.querySelectorAll('.sv, .st'));
+
+  // ===== Texto que se escribe =====
+  if (window.Typed && !still){ $('typed').textContent=''; new Typed('#typed', {strings:ROLES, typeSpeed:55, backSpeed:30, backDelay:1800, loop:true}); }
+
+  // ===== Animaciones GSAP =====
+  const counters = document.querySelectorAll('[data-n]');
+  const setFinal = () => counters.forEach(c => c.textContent = c.dataset.n + (c.dataset.s||''));
+  if (window.gsap && !still){
+    gsap.registerPlugin(ScrollTrigger);
+    const tl = gsap.timeline({defaults:{ease:'power3.out'}});
+    tl.from('.h-in', {y:30, opacity:0, duration:.8, stagger:.08})
+      .from('.ring, .face', {scale:.7, opacity:0, duration:1}, '-=.8')
+      .from('#code', {x:40, opacity:0, duration:.7}, '-=.5')
+      .from('#code .l', {opacity:0, x:-10, duration:.3, stagger:.12}, '-=.3')
+      .from('.fly', {scale:0, opacity:0, duration:.6, stagger:.1, ease:'back.out(1.8)'}, '-=1');
+    gsap.utils.toArray('.fly').forEach((el,i) => gsap.to(el, {y:i%2?14:-14, duration:2.4+i*.3, repeat:-1, yoyo:true, ease:'sine.inOut', delay:1.6}));
+    counters.forEach(c => { const o={v:0}; gsap.to(o, {v:+c.dataset.n, duration:2, delay:1, ease:'power2.out', onUpdate:()=>c.textContent=Math.round(o.v)+(c.dataset.s||'')}); });
+    ScrollTrigger.batch('.rv', {start:'top 90%', once:true, onEnter:b => gsap.from(b, {y:40, opacity:0, duration:.8, stagger:.1, ease:'power3.out', clearProps:'all'})});
+    gsap.to('#pline i', {scaleX:1, ease:'none', scrollTrigger:{trigger:'#proceso', start:'top 75%', end:'bottom 70%', scrub:true}});
+    $('stage').addEventListener('mousemove', e => { const r=e.currentTarget.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; gsap.to('#code', {x:x*24, y:y*24, duration:.6}); gsap.to('.face', {x:-x*10, y:-y*10, duration:.6}); });
+  } else { setFinal(); document.querySelector('#pline i').style.transform='none'; }
+
+  // ===== Fondo de estrellas =====
+  const cv = $('sky'), cx = cv.getContext('2d');
+  let W, H, stars = [];
+  const size = () => { const d = Math.min(devicePixelRatio||1, 2); W = cv.width = innerWidth*d; H = cv.height = innerHeight*d; cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; stars = Array.from({length:Math.round(innerWidth*innerHeight/9000)}, () => ({x:Math.random()*W, y:Math.random()*H, r:(Math.random()*1.2+.3)*d, v:Math.random()*.15+.03, a:Math.random()})); };
+  const draw = () => { cx.clearRect(0,0,W,H); for (const s of stars){ s.y -= s.v; if (s.y<0) s.y=H; s.a += .01; cx.globalAlpha = .35 + Math.sin(s.a)*.3; cx.fillStyle='#cfe3ff'; cx.beginPath(); cx.arc(s.x,s.y,s.r,0,6.283); cx.fill(); } if(!still) requestAnimationFrame(draw); };
+  size(); draw(); addEventListener('resize', size);
+
+  // ===== Nav y botón flotante =====
+  const nav = $('nav'), fab = $('fab');
+  const onScroll = () => { nav.classList.toggle('sc', scrollY > 10); fab.classList.toggle('on', scrollY > innerHeight*.7); };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  addEventListener('claude:export', e => e.detail.setRows('#list', PROJ.map(p => ({Proyecto:p.name, Tipo:p.kind, Descripción:p.desc, Tecnologías:p.tech.join(', '), Código:p.repo || 'Privado'}))));
+}
+</script>
+</body>
+</html>
