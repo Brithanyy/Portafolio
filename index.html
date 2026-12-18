@@ -57,7 +57,6 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top"><i>BO</i><span><b>Brisa Ortiz</b><small>Desarrolladora full stack</small></span></a>
   <div class="links"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#proceso">Cómo trabajo</a><a href="#estudios">Estudios</a><a href="#armemos">Tu proyecto</a></div>
-  <a class="btn pr js-wa" href="#contacto">Hablemos <i data-lucide="arrow-right"></i></a>
 </div></nav>
 
 <style>
@@ -172,7 +171,9 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .proj p{margin:0;color:var(--soft)}
 .tech{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:4px 0 0}
 .tech li{font-size:13px;font-weight:600;padding:4px 11px;border-radius:8px;background:#ffffff0f;border:1px solid #ffffff14}
-.foot{margin-top:auto;padding-top:12px}
+.foot{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.foot a.live{padding:10px 16px;border-radius:12px;background:var(--grad);box-shadow:0 10px 24px -12px #818cf8}
+.foot a.live:hover{box-shadow:0 14px 30px -12px #f472b6}
 .foot a{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:#fff}
 .foot a svg{width:17px;height:17px;transition:transform .25s}
 .foot a:hover svg{transform:translateX(4px)}
@@ -293,8 +294,8 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
   <div class="wrap quiz">
     <div>
       <span class="kick rv"><i data-lucide="wand-sparkles"></i>Tu proyecto</span>
-      <h2 class="rv">Contame <span class="gt">qué necesitás</span></h2>
-      <p class="lead rv">Tres preguntas, como en mi juego del trago ideal, y te propongo qué podemos armar. Al final me mandás tus respuestas por WhatsApp y lo charlamos.</p>
+      <h2 class="rv">Contame tu idea y te propongo <span class="gt">qué podemos armar</span></h2>
+      <p class="lead rv">Elegí lo que más se parece a tu proyecto y lo charlamos por WhatsApp.</p>
     </div>
     <div class="panel glass rv" id="quiz" aria-live="polite"></div>
   </div>
@@ -336,8 +337,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
   const WHATSAPP = '5492235942827';
   const FOTO = ''; // Ej: 'foto.jpg' (subila al mismo repo). Vacío muestra tus iniciales.
 
-  const TAGS = [['Angular','#f87171'],['TypeScript','#60a5fa'],['NestJS','#f472b6'],['PostgreSQL','#7dd3fc'],['Prisma','#a5b4fc'],['Java','#fbbf24'],['C','#86efac']];
-  const STACK = ['Angular','TypeScript','NestJS','Node.js','Prisma','PostgreSQL','Java','C','raylib','JavaScript','HTML y CSS','Git y GitHub','Render'];
+  const TAGS = [['Diseño y branding','#c4b5fd'],['Angular','#f87171'],['TypeScript','#60a5fa'],['NestJS','#f472b6'],['PostgreSQL','#7dd3fc'],['Prisma','#a5b4fc'],['Java','#fbbf24'],['C','#86efac']];
+  const STACK = ['Angular','TypeScript','NestJS','Node.js','Prisma','PostgreSQL','Java','C','raylib','JavaScript','HTML y CSS','Diseño UI','Branding','Git y GitHub','Render'];
   const ROLES = ['sistemas de gestión','webs para comercios','cartas digitales','apps a medida'];
 
   const SVC = [
@@ -345,19 +346,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
     ['store','#10b981','Webs para comercios','Rápidas en el celular, con tu marca y un botón directo a WhatsApp.'],
     ['qr-code','#8b5cf6','Cartas digitales','Carta por QR con pedidos desde la mesa, la carpa o la barra.'],
     ['layers','#ec4899','Apps a medida','Front, back y base de datos para tu idea, publicada y funcionando.'],
-    ['layout-template','#f97316','Landing pages a medida','Páginas personalizadas e interactivas para presentar tu marca y conseguir clientes por WhatsApp.']
+    ['layout-template','#f97316','Landing pages a medida','Páginas personalizadas e interactivas para presentar tu marca y conseguir clientes por WhatsApp.'],
+    ['palette','#a855f7','Diseño y branding','Identidad de marca: logo, paleta de colores, tipografías y un diseño coherente en todo lo que se ve de tu negocio.']
   ];
 
+  // demo: link a la web publicada (muestra el botón "Ver la web"). repo: link al código público.
   const PROJ = [
     {id:'pos',cat:'fullstack',big:true,icon:'server',kind:'Full stack · sistema de gestión',name:'Punto de venta Mirador',
      desc:'Sistema de caja y pedidos hecho para los paradores Mirador. Toma pedidos, cobra, imprime las comandas en cada estación y cierra la caja del día.',
      feat:['Gestión de productos (CRUD): alta, edición y baja, con precios y categorías','Pedidos con descuentos, anulaciones con motivo y pagos divididos','Apertura, gastos y cierre de caja por sector','Roles de dueño, cajero y camarero con login seguro','Comandas impresas en cocina, barra y mostrador','Estadísticas de ventas','Multiempresa: un sistema para varios negocios'],
      tech:['NestJS 11','Prisma','PostgreSQL','Angular 20','JWT']},
-    {id:'carta',cat:'web',icon:'smartphone',kind:'Web · pedidos por WhatsApp',name:'Carta interactiva Mirador Beach Club',
+    {id:'carta',cat:'web',icon:'smartphone',kind:'Web · pedidos por WhatsApp',name:'Carta interactiva Mirador Beach Club',demo:'',
      desc:'Carta digital para el balneario. El cliente arma su pedido desde la carpa, el camastro o la sombrilla, elige cómo paga y lo envía armado por WhatsApp.',tech:['Angular 20','TypeScript','Render']},
-    {id:'trago',cat:'web',icon:'martini',kind:'Web · experiencia interactiva',name:'Elegí tu trago ideal',
+    {id:'trago',cat:'web',icon:'martini',kind:'Web · experiencia interactiva',name:'Elegí tu trago ideal',demo:'',
      desc:'Un juego de cinco preguntas (alcohol, sabor, estilo, ingrediente y tamaño) que le recomienda a cada cliente el trago de la carta que más le va a gustar.',tech:['Angular 20','TypeScript','Render']},
-    {id:'numero',cat:'web',icon:'sparkles',kind:'Web · landing page',name:'Numerología Pitagórica',
+    {id:'numero',cat:'web',icon:'sparkles',kind:'Web · landing page',name:'Numerología Pitagórica',demo:'',
      desc:'Landing page interactiva para una numeróloga, con calculadora del número de camino de vida y de expresión, testimonios en carrusel, animaciones y reserva de turnos por WhatsApp.',tech:['HTML','CSS','JavaScript'],repo:'https://github.com/Brithanyy/numerologia-pitagorica-landingPage'},
     {id:'pacman',cat:'facu',icon:'gamepad-2',kind:'Facultad · videojuego',name:'Pacman',
      desc:'Mi versión del clásico, desarrollada 100% en C con gráficos hechos con la librería raylib.',tech:['C','raylib'],repo:'https://github.com/Brithanyy/Pacman-Project'},
@@ -420,7 +423,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
     $('filters').innerHTML = CATS.map(([k,l]) => `<button type="button" id="f-${k}" data-c="${k}" aria-pressed="${state.cat===k}">${l}</button>`).join('');
     const items = PROJ.filter(p => state.cat==='all' || p.cat===state.cat);
     $('list').innerHTML = items.map(p => {
-      const foot = p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">Ver el código <i data-lucide="arrow-right"></i></a>` : `<span class="priv"><i data-lucide="lock"></i>Código privado · demo a pedido</span>`;
+      const live = p.demo ? `<a class="live" href="${p.demo}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>Ver la web</a>` : '';
+      const code = p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">Ver el código <i data-lucide="arrow-right"></i></a>` : (p.demo ? `<span class="priv"><i data-lucide="lock"></i>Código privado</span>` : `<span class="priv"><i data-lucide="lock"></i>Código privado · demo a pedido</span>`);
+      const foot = live + code;
       return `<article class="proj glass${p.big?' big':''}" id="p-${p.id}">
         <div style="display:flex;flex-direction:column;gap:12px">
           <span class="kind"><i data-lucide="${p.icon}"></i>${esc(p.kind)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
