@@ -105,7 +105,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
       <p class="hi h-in">Hola, soy</p>
       <h1 class="h-in">Brisa<br>Ortiz</h1>
       <p class="role h-in">Hago <span class="gt" id="typed">sistemas de gestión</span></p>
-      <p class="txt h-in">Desarrolladora full stack y Técnica Universitaria en Programación por la UTN. Creo webs, aplicaciones y sistemas a medida, de punta a punta. En temporada también estoy detrás de la barra, así que conozco el día a día de un comercio desde adentro.</p>
+      <p class="txt h-in">Desarrolladora full stack y Técnica Universitaria en Programación por la UTN. Creo webs, aplicaciones y sistemas a medida, de punta a punta. En temporada también estoy detrás de un local gastronómico, así que conozco el día a día de un comercio desde adentro.</p>
       <ul class="tags h-in" id="tags"></ul>
       <div class="cta h-in"><a class="btn pr" href="#proyectos">Ver mis proyectos <i data-lucide="arrow-right"></i></a><a class="btn js-wa" href="#contacto">Hablemos <i data-lucide="message-circle"></i></a></div>
       <div class="soc h-in">Encontrame en: <a class="glass" href="https://github.com/Brithanyy" target="_blank" rel="noopener" aria-label="GitHub"><i data-lucide="github"></i></a><a class="glass js-wa" href="#contacto" aria-label="WhatsApp"><i data-lucide="phone"></i></a></div>
@@ -200,6 +200,16 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .tk{background:#f1f5f9;color:#111;border-radius:8px;padding:10px;font:12.5px/1.45 "JetBrains Mono",monospace;animation:pt 5s ease-in-out infinite;transform-origin:top}
 @keyframes pt{0%,55%{transform:scaleY(0)}70%,100%{transform:scaleY(1)}}
 .mock small{display:block;text-align:center;color:#6b7a99;margin-top:10px;font-size:13px}
+@media(max-width:600px){
+  .proj.big{padding:20px}
+  .mock{padding:12px;font-size:13px;transform:none}
+  .mg{grid-template-columns:minmax(0,1fr)}
+  .ord{padding:8px}
+  .ord span{min-width:0}
+  .pay{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pay span{padding:7px 2px;font-size:12px}
+  .tk{font-size:12px}
+}
 </style>
 <section class="band" id="proyectos">
   <div class="wrap">
@@ -334,18 +344,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
     ['monitor-cog','#0ea5e9','Sistemas de gestión','Caja, pedidos, stock, roles para tu equipo y estadísticas de ventas.'],
     ['store','#10b981','Webs para comercios','Rápidas en el celular, con tu marca y un botón directo a WhatsApp.'],
     ['qr-code','#8b5cf6','Cartas digitales','Carta por QR con pedidos desde la mesa, la carpa o la barra.'],
-    ['layers','#ec4899','Apps a medida','Front, back y base de datos para tu idea, publicada y funcionando.']
+    ['layers','#ec4899','Apps a medida','Front, back y base de datos para tu idea, publicada y funcionando.'],
+    ['layout-template','#f97316','Landing pages a medida','Páginas personalizadas e interactivas para presentar tu marca y conseguir clientes por WhatsApp.']
   ];
 
   const PROJ = [
     {id:'pos',cat:'fullstack',big:true,icon:'server',kind:'Full stack · sistema de gestión',name:'Punto de venta Mirador',
      desc:'Sistema de caja y pedidos hecho para los paradores Mirador. Toma pedidos, cobra, imprime las comandas en cada estación y cierra la caja del día.',
-     feat:['Pedidos con descuentos, anulaciones con motivo y pagos divididos','Apertura, gastos y cierre de caja por sector','Roles de dueño, cajero y camarero con login seguro','Comandas impresas en cocina, barra y mostrador','Estadísticas de ventas','Multiempresa: un sistema para varios negocios'],
+     feat:['Gestión de productos (CRUD): alta, edición y baja, con precios y categorías','Pedidos con descuentos, anulaciones con motivo y pagos divididos','Apertura, gastos y cierre de caja por sector','Roles de dueño, cajero y camarero con login seguro','Comandas impresas en cocina, barra y mostrador','Estadísticas de ventas','Multiempresa: un sistema para varios negocios'],
      tech:['NestJS 11','Prisma','PostgreSQL','Angular 20','JWT']},
     {id:'carta',cat:'web',icon:'smartphone',kind:'Web · pedidos por WhatsApp',name:'Carta interactiva Mirador Beach Club',
      desc:'Carta digital para el balneario. El cliente arma su pedido desde la carpa, el camastro o la sombrilla, elige cómo paga y lo envía armado por WhatsApp.',tech:['Angular 20','TypeScript','Render']},
     {id:'trago',cat:'web',icon:'martini',kind:'Web · experiencia interactiva',name:'Elegí tu trago ideal',
      desc:'Un juego de cinco preguntas (alcohol, sabor, estilo, ingrediente y tamaño) que le recomienda a cada cliente el trago de la carta que más le va a gustar.',tech:['Angular 20','TypeScript','Render']},
+    {id:'numero',cat:'web',icon:'sparkles',kind:'Web · landing page',name:'Numerología Pitagórica',
+     desc:'Landing page interactiva para una numeróloga, con calculadora del número de camino de vida y de expresión, testimonios en carrusel, animaciones y reserva de turnos por WhatsApp.',tech:['HTML','CSS','JavaScript'],repo:'https://github.com/Brithanyy/numerologia-pitagorica-landingPage'},
     {id:'pacman',cat:'facu',icon:'gamepad-2',kind:'Facultad · videojuego',name:'Pacman',
      desc:'Mi versión del clásico, desarrollada 100% en C con gráficos hechos con la librería raylib.',tech:['C','raylib'],repo:'https://github.com/Brithanyy/Pacman-Project'},
     {id:'wallet',cat:'facu',icon:'wallet',kind:'Facultad · trabajo en equipo',name:'ComprovaWallet',
