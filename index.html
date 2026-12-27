@@ -184,6 +184,12 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .feat li{display:flex;gap:10px;color:#e2d6c0}
 .feat li svg{flex:none;width:19px;height:19px;color:#dcab5d;margin-top:3px}
 @media(max-width:880px){.proj.big{grid-template-columns:minmax(0,1fr)}}
+.feat.scr{max-height:128px;overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-width:thin;scrollbar-color:#dcab5d66 transparent;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);border-radius:8px}
+.feat.scr.fin{-webkit-mask-image:none;mask-image:none}
+.feat.scr::-webkit-scrollbar{width:6px}
+.feat.scr::-webkit-scrollbar-thumb{background:#dcab5d66;border-radius:6px}
+.feat.scr:focus-visible{outline:2px solid #dcab5d;outline-offset:4px}
+.feat.scr li{font-size:14.5px}
 .mock{align-self:center;background:#120b07;border:1px solid #ffffff1a;border-radius:18px;padding:14px;font-size:14px;color:#e2d6c0;box-shadow:0 40px 70px -30px #000;transform:translateZ(30px)}
 .mock .dots{display:flex;gap:7px;margin-bottom:12px}.mock .dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.mock .dots i:nth-child(2){background:#febc2e}.mock .dots i:nth-child(3){background:#28c840}
 .mg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
@@ -435,12 +441,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       return `<article class="proj glass${p.big?' big':''}" id="p-${p.id}">
         <div style="display:flex;flex-direction:column;gap:12px">
           <span class="kind"><i data-lucide="${p.icon}"></i>${esc(p.kind)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-          ${p.feat ? `<ul class="feat">${p.feat.map(f => `<li><i data-lucide="circle-check"></i>${esc(f)}</li>`).join('')}</ul>` : ''}
+          ${p.feat ? `<ul class="feat${p.big?'':' scr'}"${p.big?'':' tabindex="0" aria-label="Funciones de '+esc(p.name)+'"'}>${p.feat.map(f => `<li><i data-lucide="circle-check"></i>${esc(f)}</li>`).join('')}</ul>` : ''}
           <ul class="tech">${p.tech.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
           <div class="foot">${foot}</div>
         </div>${p.big ? MOCK : ''}</article>`;
     }).join('');
     icons();
+    document.querySelectorAll('#list .feat.scr').forEach(u => { const f = () => u.classList.toggle('fin', u.scrollTop + u.clientHeight >= u.scrollHeight - 4); u.addEventListener('scroll', f, {passive:true}); f(); });
     const cards = document.querySelectorAll('#list .proj');
     tilt(document.querySelectorAll('#list .proj:not(.big)'));
     if (window.gsap && !still) gsap.from(cards, {y:30, opacity:0, duration:.6, stagger:.07, ease:'power3.out', clearProps:'all'});
